@@ -30,12 +30,3 @@ async function findServer() {
   }
 }
 findServer();
-
-
-
-
-    console.error('HTTP error:', error.message);
-  }
-}
-checkState(); // result is done and return the html page source code +
-
