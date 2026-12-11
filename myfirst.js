@@ -1,10 +1,5 @@
-// let http = require('http');
-// http.createServer(function (req, res) {
-// res.writeHead(200,{'content-type': 'text/html'});
-//   res.end('welcome');
-// }).listen(8080);
-const axios = require('axios');
 
+const axios = require('axios');
 
   const servers = [
   { url: 'http://doesNotExist.bosta.co', priority: 1},
@@ -13,10 +8,6 @@ const axios = require('axios');
   { url: 'http://google.com', priority: 4}
 ]; 
 
-/**
- * Checks all servers concurrently and returns the online server
- * with the lowest priority number.
- */
 async function findServer() {
   try{
   const requests = servers.map((url) => axios.get(url, {timeout: 5000}));
@@ -40,27 +31,9 @@ async function findServer() {
 }
 findServer();
 
-// Run the application
-// async function run() {
-//   console.log('Checking server availability...');
-//   try {
-//     const bestServer = await findServer(servers);
-//     console.log('Available server with lowest priority:', bestServer);
-//   } catch (err) {
-//     console.error(err.message);
-//   }
-// }
 
-// run();
 
-async function checkState(){
-  try{
-    const res = await axios.get('https://www.google.com');
-    // const response = await Promise.allSettled(request);
 
-    console.log('response status:', res.data);
-
-  }catch(error){
     console.error('HTTP error:', error.message);
   }
 }
