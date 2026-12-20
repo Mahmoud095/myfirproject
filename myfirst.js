@@ -9,12 +9,12 @@ const axios = require('axios');
 ]; 
 
 async function findServer() {
+  
+  const requests = servers.map((url) => axios.get(url, {timeout: 5000})); 
+  
   try{
-  const requests = servers.map((url) => axios.get(url, {timeout: 5000}));
-
   const results = await Promise.allSettled(requests);
 
-  
   const onlineServers = results.filter((result) => result.status === 'fulfilled').map((result) => result.value);
 
   if (onlineServers.length === 0) {
